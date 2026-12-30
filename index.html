@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080a0d" />
+  <title>THE LAST LIGHT — A Night Watch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="First person horror game"></canvas>
+    <div class="vignette"></div>
+    <header class="hud" id="hud" hidden>
+      <div class="brand"><span class="brand-mark">◉</span><div><b>THE LAST LIGHT</b><small>NIGHT WATCH · 01</small></div></div>
+      <div class="night-card"><span class="eyebrow">UNTIL DAWN</span><strong id="timer">07:00</strong><div class="night-track"><i id="night-progress"></i></div></div>
+      <div class="charge-card"><div class="charge-title"><span>▰</span> FLASHLIGHT</div><strong id="charge">02:00</strong><div class="charge-track"><i id="charge-progress"></i></div></div>
+      <button class="sound-button" id="sound-toggle" title="Toggle sound">◖))</button>
+    </header>
+    <div class="objective-panel" id="objective-panel" hidden>
+      <div class="eyebrow">SECURE THE HOUSE</div><div class="objective-count"><span id="secured-count">0</span><span class="slash">/</span><span>6</span><span class="secured-label">ENTRY POINTS</span></div>
+      <div class="objective-list" id="objective-list"></div>
+    </div>
+    <div class="crosshair" id="crosshair" hidden><i></i></div>
+    <div class="interaction" id="interaction" hidden><span class="keycap">E</span><span id="interaction-text">SECURE WINDOW</span></div>
+    <div class="warning" id="warning" hidden><span class="warning-icon">◈</span><span id="warning-text">IT HEARD THAT.</span></div>
+    <div class="hide-meter" id="hide-meter" hidden><span>IT KNOWS YOU'RE HERE</span><div><i id="hide-progress"></i></div><small>DON'T STAY STILL</small></div>
+    <div class="hint" id="hint" hidden>WASD MOVE <b>·</b> MOUSE LOOK <b>·</b> F FLASHLIGHT <b>·</b> E INTERACT <b>·</b> Q HIDE</div>
+    <section class="screen title-screen" id="title-screen">
+      <div class="title-backdrop"></div><div class="title-content">
+        <div class="chapter-label"><i></i> AN INTERACTIVE NIGHTMARE <i></i></div>
+        <h1>THE LAST<br/><em>LIGHT</em></h1>
+        <p class="title-subtitle">It knows you're home.</p>
+        <div class="title-rule"></div>
+        <p class="story-copy">Six ways in. Seven minutes until sunrise.<br/>And something tall is waiting just beyond the glass.</p>
+        <button class="primary-button" id="start-button"><span>BEGIN THE NIGHT</span><b>↗</b></button>
+        <div class="control-strip"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>MOUSE</kbd> LOOK</span><span><kbd>E</kbd> SECURE</span><span><kbd>F</kbd> LIGHT</span><span><kbd>Q</kbd> HIDE</span></div>
+        <div class="headphone-note">BEST PLAYED WITH HEADPHONES <span>✳</span></div>
+      </div>
+      <div class="version-stamp">EST. 03:17 AM&nbsp; · &nbsp;ST. AGNES COUNTY</div>
+    </section>
+    <section class="screen minigame-screen" id="minigame-screen" hidden>
+      <div class="mini-card"><div class="eyebrow">EMERGENCY REPAIR</div><h2 id="mini-title">BARRICADE THE WINDOW</h2><p>Stop the marker in the <span class="target-word">SAFE ZONE</span>.<br/>Three clean hits to lock it down.</p><div class="mini-round" id="mini-round">STRIKE 1 OF 3</div><div class="timing-track"><div class="safe-zone" id="safe-zone"></div><div class="timing-marker" id="timing-marker"></div></div><button class="primary-button mini-button" id="strike-button"><span>SPACE / CLICK TO STRIKE</span><b>↗</b></button><div class="mini-feedback" id="mini-feedback">TIMING IS EVERYTHING</div><button class="quiet-button" id="cancel-mini">BACK AWAY <kbd>ESC</kbd></button></div>
+    </section>
+    <section class="screen end-screen" id="end-screen" hidden><div class="end-content"><div class="eyebrow" id="end-eyebrow">NIGHT WATCH COMPLETE</div><h2 id="end-title">YOU MADE IT<br/><em>TO DAWN.</em></h2><p id="end-copy">The first birds begin to sing.</p><button class="primary-button" id="restart-button"><span>FACE ANOTHER NIGHT</span><b>↗</b></button></div></section>
+    <div class="mobile-controls" id="mobile-controls" hidden><div class="dpad"><button data-key="KeyW">▲</button><div><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div></div><div class="mobile-actions"><button id="mobile-hide">HIDE</button><button id="mobile-light">LIGHT</button><button id="mobile-use">USE</button></div><div class="look-pad" id="look-pad">DRAG TO LOOK</div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
